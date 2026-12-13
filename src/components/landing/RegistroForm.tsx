@@ -125,6 +125,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
                {t("success-title")}
             </h3>
             <p className="mt-2 text-sm text-ink-soft">{t("success-p")}</p>
+            <p className="mt-3 text-xs text-muted">{t("success-nota")}</p>
          </div>
       );
    }

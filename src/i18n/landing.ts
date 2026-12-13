@@ -292,6 +292,7 @@ export const landing = {
       "success-title": "¡Gracias por tu registro!",
       "success-p":
          "Tu registro ha quedado confirmado. En los próximos días recibirás por correo más información sobre la sesión, incluyendo los detalles de acceso.",
+      "success-nota": "Si ya te habías registrado, conservamos tus datos originales.",
 
       "footer-desc":
          "Seis sesiones para conectar la evolución de la virtualización, la nube híbrida y las soluciones de datos con decisiones estratégicas para el ecosistema de canales.",
@@ -594,6 +595,7 @@ export const landing = {
       "success-title": "Thank you for registering!",
       "success-p":
          "Your registration is confirmed. In the coming days you will receive an email with more information about the session, including access details.",
+      "success-nota": "If you had already registered, we kept your original details.",
 
       "footer-desc":
          "Six sessions to connect the evolution of virtualization, hybrid cloud and data solutions with strategic decisions for the channel ecosystem.",
