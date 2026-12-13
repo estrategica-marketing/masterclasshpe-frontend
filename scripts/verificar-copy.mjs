@@ -20,6 +20,15 @@ const PROHIBIDOS = [
 ];
 // Porcentajes permitidos: criterios de acreditación (80% y 100%). Cualquier otra cifra requiere fuente validada.
 const PERMITIDOS_PCT = new Set(["80%", "100%"]);
+// Excepciones autorizadas por el cliente (2026-12-11, diap. 8): dos cifras de Mercado y sus fuentes. Se ignoran sólo
+// cuando aparecen exactamente así; cualquier otro "2026" o porcentaje sigue bloqueando la publicación.
+const AUTORIZADOS = [
+   /Flexera, State of the Cloud 2026/g,
+   /Uptime Institute, Annual Outage Analysis 2026/g,
+   /annual-outage-analysis-2026/g,
+   /(?<=["'`>])(?:68|57)%(?=["'`<])/g,
+];
+const sinAutorizados = (texto) => AUTORIZADOS.reduce((s, re) => s.replace(re, ""), texto);
 const RE_PCT = /\d+(?:[.,]\d+)?\s?%/g;
 const RE_MULT = /\b\d+(?:\.\d+)?\s?[x×]\b(?!\w)/g;
 
@@ -36,7 +45,7 @@ const revisar = (archivo) => {
    const rel = relative(raiz, archivo);
    for (const [re, nombre] of PROHIBIDOS) if (re.test(rel)) hallazgos.push(`${rel}: nombre de archivo con ${nombre}`);
    if (!EXT_TEXTO.has(extname(archivo))) return;
-   const lineas = readFileSync(archivo, "utf8").split("\n");
+   const lineas = sinAutorizados(readFileSync(archivo, "utf8")).split("\n");
    lineas.forEach((linea, i) => {
       const donde = `${rel}:${i + 1}`;
       for (const [re, nombre] of PROHIBIDOS) if (re.test(linea)) hallazgos.push(`${donde}: ${nombre} → ${linea.trim().slice(0, 120)}`);

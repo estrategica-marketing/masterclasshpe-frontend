@@ -33,20 +33,20 @@ export function AppHeader({ usuario, actual }: Props) {
                   <img src={logoRev.src} alt="HPE" width={77} height={22} className="hidden h-[22px] w-auto dark:block" />
                   <span className="h-7 w-px bg-line" aria-hidden="true" />
                   <span className="leading-tight">
-                     <span className="block text-xs font-semibold tracking-[0.2em]">MASTER CLASS</span>
+                     <span className="block text-xs font-medium tracking-[0.2em]">MASTER CLASS</span>
                      <span className="block text-[11px] text-muted">
                         {usuario.rol === "ADMIN" ? "Panel administrativo" : "Portal del participante"}
                      </span>
                   </span>
                </a>
                <nav className="hidden md:block" aria-label="Secciones">
-                  <ul className="flex gap-1 rounded-full bg-surface p-1 text-sm">
+                  <ul className="flex gap-1 bg-surface p-1 text-sm">
                      {links.map((l) => (
                         <li key={l.href}>
                            <a
                               href={l.href}
                               aria-current={activo(l.href) ? "page" : undefined}
-                              className="block rounded-full px-4 py-1.5 text-ink-soft transition-all duration-300 hover:text-ink aria-[current=page]:bg-card aria-[current=page]:font-medium aria-[current=page]:text-ink aria-[current=page]:shadow-[0_1px_3px_rgb(0_0_0/0.12)]"
+                              className="block px-4 py-1.5 text-ink-soft transition-all duration-300 hover:text-ink aria-[current=page]:bg-card aria-[current=page]:font-medium aria-[current=page]:text-ink aria-[current=page]:shadow-[0_1px_3px_rgb(0_0_0/0.12)]"
                            >
                               {l.texto}
                            </a>
@@ -61,7 +61,7 @@ export function AppHeader({ usuario, actual }: Props) {
                </a>
                <ThemeToggleButton />
                <div className="hidden items-center gap-3 border-l border-line pl-3 md:flex">
-                  <span className="grid size-9 place-items-center rounded-full bg-hpe-light text-xs font-semibold text-hpe-deep" aria-hidden="true">
+                  <span className="grid size-9 place-items-center bg-hpe-light text-xs font-medium text-hpe-deep" aria-hidden="true">
                      {iniciales(usuario.nombre_completo, usuario.email)}
                   </span>
                   <span className="hidden text-xs leading-tight xl:block">
@@ -73,7 +73,7 @@ export function AppHeader({ usuario, actual }: Props) {
                   </button>
                </div>
                <button
-                  className="grid size-9 place-items-center rounded-full hover:bg-surface md:hidden"
+                  className="grid size-9 place-items-center hover:bg-surface md:hidden"
                   aria-label="Menú"
                   aria-expanded={abierto}
                   onClick={() => setAbierto(!abierto)}
@@ -99,7 +99,7 @@ export function AppHeader({ usuario, actual }: Props) {
                         <a
                            href={l.href}
                            aria-current={activo(l.href) ? "page" : undefined}
-                           className="block rounded-xl px-3 py-3 text-sm hover:bg-surface aria-[current=page]:font-medium aria-[current=page]:text-hpe-dark"
+                           className="block px-3 py-3 text-sm hover:bg-surface aria-[current=page]:font-medium aria-[current=page]:text-hpe-dark"
                         >
                            {l.texto}
                         </a>
@@ -107,7 +107,7 @@ export function AppHeader({ usuario, actual }: Props) {
                   ))}
                   <li className="mt-1 border-t border-line pt-2">
                      <p className="px-3 py-1 text-xs text-muted">{usuario.email}</p>
-                     <button onClick={cerrarSesion} className="w-full rounded-xl px-3 py-3 text-left text-sm text-danger hover:bg-surface">
+                     <button onClick={cerrarSesion} className="w-full px-3 py-3 text-left text-sm text-danger hover:bg-surface">
                         Cerrar sesión
                      </button>
                   </li>

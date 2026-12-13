@@ -5,17 +5,20 @@ import { useT, type Lang } from "../../i18n/ui";
 import { Input, Select } from "../ui/Field";
 import { Alert } from "../ui/Alert";
 
-// El flujo técnico (POST /auth/registro → correo de activación) lo define Diego/HPE: aquí sólo cambia la UI.
+// POST /auth/registro crea la cuenta pendiente y envía el correo de confirmación (sin enlace de acceso en esta fase).
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Mismo criterio que el backend (utils/validar.js): formato libre con lada opcional y al menos 10 dígitos.
+const celularValido = (v: string) => /^[+\d\s()-]{7,30}$/.test(v) && v.replace(/\D/g, "").length >= 10;
 const PRIVACY_URL = import.meta.env.PUBLIC_PRIVACY_URL || "";
-const vacio = { nombre_completo: "", email: "", empresa: "", puesto: "", canal_invitacion: "", contacto_referido: "" };
-type Campo = keyof typeof vacio | "compromiso" | "privacidad";
+const vacio = { nombre_completo: "", email: "", telefono: "", empresa: "", puesto: "", canal_invitacion: "", contacto_referido: "" };
+type Campo = keyof typeof vacio | "compromiso" | "privacidad" | "whatsapp";
 
 export default function RegistroForm({ lang }: { lang: Lang }) {
    const t = useT(lang);
    const [datos, setDatos] = useState(vacio);
    const [compromiso, setCompromiso] = useState(false);
    const [privacidad, setPrivacidad] = useState(false);
+   const [whatsapp, setWhatsapp] = useState(false);
    const [errores, setErrores] = useState<Partial<Record<Campo, string>>>({});
    const [enviando, setEnviando] = useState(false);
    const [errorApi, setErrorApi] = useState<string | null>(null);
@@ -26,13 +29,15 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
    const exito = useRef<HTMLHeadingElement>(null);
 
    // Mensaje por campo (diap. 22). null = válido.
-   const errorDe = (k: Campo, d = datos, c = compromiso, p = privacidad): string | null => {
+   const errorDe = (k: Campo, d = datos, c = compromiso, p = privacidad, w = whatsapp): string | null => {
       switch (k) {
          case "nombre_completo":
          case "empresa":
             return d[k].trim() ? null : t("err-required");
          case "email":
             return !d.email.trim() ? t("err-required") : EMAIL_RE.test(d.email.trim()) ? null : t("err-email");
+         case "telefono":
+            return !d.telefono.trim() ? t("err-required") : celularValido(d.telefono.trim()) ? null : t("err-phone");
          case "puesto":
             return d.puesto ? null : t("err-role");
          case "canal_invitacion":
@@ -41,6 +46,8 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
             return c ? null : t("err-commitment");
          case "privacidad":
             return p ? null : t("err-privacy");
+         case "whatsapp":
+            return w ? null : t("err-whatsapp");
          default:
             return null;
       }
@@ -79,7 +86,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
    const enviar = async (ev: { preventDefault(): void }) => {
       ev.preventDefault();
       setErrorApi(null);
-      const campos: Campo[] = ["nombre_completo", "email", "empresa", "puesto", "canal_invitacion", "compromiso", "privacidad"];
+      const campos: Campo[] = ["nombre_completo", "email", "telefono", "empresa", "puesto", "canal_invitacion", "compromiso", "privacidad", "whatsapp"];
       const e: Partial<Record<Campo, string>> = {};
       for (const k of campos) {
          const msg = errorDe(k);
@@ -94,7 +101,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
       setEnviando(true);
       try {
          // El consentimiento de privacidad se valida sólo en el cliente (no se envía al backend).
-         await api("/auth/registro", "POST", { ...datos, acepta_compromiso: true, idioma: lang });
+         await api("/auth/registro", "POST", { ...datos, acepta_compromiso: true, acepta_whatsapp: true, idioma: lang });
          track("form_submit", { resultado: "ok", canal: datos.canal_invitacion, rol: datos.puesto });
          setListo(true);
       } catch (err) {
@@ -109,7 +116,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
    if (listo) {
       return (
          <div className="card p-8 text-center md:p-10" role="status">
-            <div className="mx-auto grid size-14 place-items-center rounded-full bg-hpe text-on-hpe">
+            <div className="mx-auto grid size-14 place-items-center bg-hpe text-on-hpe">
                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <path d="M5 12l5 5L20 7" />
                </svg>
@@ -123,7 +130,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
    }
 
    const check = (
-      campo: "compromiso" | "privacidad",
+      campo: "compromiso" | "privacidad" | "whatsapp",
       valor: boolean,
       setValor: (v: boolean) => void,
       contenido: ReactNode,
@@ -175,6 +182,18 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
             autoComplete="email"
             aria-required="true"
             maxLength={160}
+         />
+         <Input
+            label={t("label-phone")}
+            type="tel"
+            inputMode="tel"
+            value={datos.telefono}
+            onChange={set("telefono")}
+            onBlur={blur("telefono")}
+            error={errores.telefono}
+            autoComplete="tel"
+            aria-required="true"
+            maxLength={30}
          />
          <Input
             label={t("label-company")}
@@ -237,6 +256,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
                   {t("check-privacy-post")}
                </>,
             )}
+            {check("whatsapp", whatsapp, setWhatsapp, t("check-whatsapp"))}
          </div>
          {Object.keys(errores).length > 0 && intento > 0 && (
             <p className="sr-only" role="alert">

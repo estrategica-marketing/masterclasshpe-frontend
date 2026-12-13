@@ -60,6 +60,7 @@ function Contenido({ id }: { id: number }) {
       ["Canal", p.canal_invitacion ? CANALES[p.canal_invitacion] : "—"],
       ["Contacto / Distribuidor", p.contacto_referido ?? "—"],
       ["Teléfono", p.telefono ?? "—"],
+      ["Comunidad WhatsApp", p.acepta_whatsapp ? "Aceptó" : "No aceptó"],
       ["País", p.pais ?? "—"],
       ["Registro", fechaHora(p.created_at)],
       ["Cuenta activada", p.email_verificado_at ? fechaHora(p.email_verificado_at) : "Pendiente"],

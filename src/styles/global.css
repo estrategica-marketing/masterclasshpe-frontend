@@ -22,6 +22,14 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Titulares cortos de la guía de marca (ver src/lib/titular.ts). */
+@font-face { font-family: "HPE Graphik XXCondensed"; src: url("/fonts/HPEGraphikXXCondensed-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Marcos e imágenes con esquinas rectas (indicación del cliente, 2026-12-11): cualquier rounded-* de escala queda en 0. */
+@theme {
+   --radius-xs: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0; --radius-2xl: 0; --radius-3xl: 0; --radius-4xl: 0;
+}
+
 /* ===== Tokens semánticos: los nombres no cambian, los valores sí por tema ===== */
 @theme inline {
    --font-sans: "HPE Graphik", "Helvetica Neue", Arial, sans-serif;
@@ -121,9 +129,9 @@
    p { text-wrap: pretty; }
    ::selection { background: var(--hpe); color: var(--on-hpe); }
    input, textarea { caret-color: var(--hpe); }
-   :focus-visible { outline: 2px solid var(--hpe); outline-offset: 3px; border-radius: 6px; }
+   :focus-visible { outline: 2px solid var(--hpe); outline-offset: 3px; }
    [id] { scroll-margin-top: 6rem; }
-   strong { font-weight: 600; }
+   strong { font-weight: 500; }
    table { font-variant-numeric: tabular-nums; }
    a { text-underline-offset: 3px; }
    ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -136,10 +144,17 @@
    .section { @apply py-20 md:py-32; }
    .section-tag { @apply inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] text-hpe-dark uppercase; }
    .section-title { @apply mt-4 text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05] font-medium tracking-[-0.03em]; }
+   .hero-title { @apply mt-6 text-[clamp(2.6rem,6vw,4.75rem)] leading-[1.02] font-medium tracking-[-0.04em]; }
+   .subtitular { @apply text-2xl font-medium md:text-3xl; }
+   /* XX Condensed es mucho más angosta: se compensa con mayor tamaño. */
+   .titular-display { font-family: "HPE Graphik XXCondensed", "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0; word-spacing: 0.08em; line-height: 0.95; }
+   .section-title.titular-display { font-size: clamp(2.9rem, 6vw, 4.75rem); }
+   .hero-title.titular-display { font-size: clamp(4.25rem, 10vw, 8rem); line-height: 0.9; }
+   .subtitular.titular-display { font-size: clamp(2.25rem, 4vw, 3rem); }
    .section-lead { @apply mx-auto mt-5 max-w-[62ch] text-base leading-relaxed text-ink-soft md:text-lg; }
 
    .btn {
-      @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg px-6 py-3 text-sm font-semibold whitespace-nowrap select-none;
+      @apply relative inline-flex items-center justify-center gap-2 overflow-hidden px-6 py-3 text-sm font-medium whitespace-nowrap select-none;
       transition: transform 0.25s var(--ease-out-expo), background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.35s var(--ease-out-expo);
    }
    .btn:active:not(:disabled) { transform: scale(0.97); }
@@ -161,7 +176,7 @@
 
    /* Card: borde fino + reflejo interior superior (luz cenital), sin sombra de elevación. */
    .card {
-      @apply rounded-2xl border border-line bg-card;
+      @apply border border-line bg-card;
       background-image: linear-gradient(180deg, color-mix(in oklab, var(--elevated) 70%, transparent), transparent 120px);
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
    }
@@ -193,9 +208,9 @@
 
    /* Recuadros de texto destacados (avisos, notas). */
    .callout {
-      @apply relative flex gap-4 overflow-hidden rounded-2xl p-6 text-sm leading-relaxed;
+      @apply relative flex gap-4 overflow-hidden p-6 text-sm leading-relaxed;
    }
-   .callout-icon { @apply grid size-9 shrink-0 place-items-center rounded-full; }
+   .callout-icon { @apply grid size-9 shrink-0 place-items-center; }
 
    .field { position: relative; }
    .field-label {
@@ -210,7 +225,7 @@
    .field:focus-within > .field-label { color: var(--hpe-text); transform: translateX(2px); }
    .field:focus-within > .field-label::after { transform: scale(1); }
    .field-input {
-      @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-danger;
+      @apply w-full border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-danger;
       box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.04);
       transition: border-color 0.25s, box-shadow 0.4s var(--ease-out-expo), background-color 0.25s;
    }
@@ -228,9 +243,9 @@
       background-size: 5px 5px; background-repeat: no-repeat;
    }
    .field-error { @apply mt-2 flex items-center gap-1.5 text-xs text-danger; animation: fade-up 0.35s var(--ease-out-expo); }
-   .rich strong { @apply font-semibold text-ink; }
+   .rich strong { @apply font-medium text-ink; }
 
-   .chip { @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-soft; }
+   .chip { @apply inline-flex items-center border border-line px-3 py-1 text-xs font-medium text-ink-soft; }
 
    /* Subrayado animado para enlaces de navegación. */
    .nav-underline { position: relative; }
@@ -243,7 +258,6 @@
    .nav-card[aria-current="true"] { border-color: var(--hpe); box-shadow: inset 3px 0 0 var(--hpe); }
 
    .skeleton {
-      @apply rounded-lg;
       background: linear-gradient(90deg, var(--surface) 25%, var(--elevated) 50%, var(--surface) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s linear infinite;
@@ -289,7 +303,7 @@
 .dato-card {
    position: relative; isolation: isolate; overflow: hidden;
    display: flex; flex-direction: column; gap: 0.85rem; min-height: 7.5rem; padding: 1.1rem;
-   border-radius: 1rem; border: 1px solid var(--line);
+   border: 1px solid var(--line);
    background: linear-gradient(160deg, var(--card), var(--surface));
    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
    animation: dato-in 0.9s var(--ease-out-expo) both; animation-delay: calc(0.45s + var(--i, 0) * 0.09s);
@@ -307,13 +321,22 @@
 .dato-card:hover::before, .fx-card:hover::before { opacity: 1; }
 .dato-card:hover::after, .fx-card:hover::after { transform: none; }
 .dato-icono {
-   display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.7rem;
+   display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
    background: var(--hpe-tint); color: var(--hpe-deep);
    transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease-out-expo);
 }
-.dato-icono svg { width: 1.25rem; height: 1.25rem; }
+.dato-icono svg { width: 1.8rem; height: 1.8rem; }
 .dato-card:first-child .dato-icono { animation: dato-pulse 2.8s 1.6s ease-in-out infinite; }
 .dato-card:hover .dato-icono { background: var(--hpe); color: var(--on-hpe); transform: rotate(-6deg) scale(1.06); }
+
+/* Marco del ícono en las tarjetas de Mercado. */
+.icono-marco { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; background: var(--hpe-tint); color: var(--hpe-deep); }
+.icono-marco svg { width: 2.25rem; height: 2.25rem; }
+
+/* Cifras citadas de Mercado. */
+.cifra-card { display: grid; gap: 1.25rem; padding: 1.75rem; border: 1px solid var(--line); background: var(--card); }
+.cifra-valor { font-family: "HPE Graphik XXCondensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: clamp(5rem, 9vw, 7.5rem); line-height: 0.85; color: var(--hpe-text); }
+@media (min-width: 1024px) { .cifra-card { grid-template-columns: auto 1fr; gap: 2rem; padding: 2.25rem; } }
 
 .fx-card {
    position: relative; isolation: isolate; overflow: hidden;
@@ -322,39 +345,39 @@
 
 /* Pasos del enfoque consultivo como pestañas (ver Metodologia.astro). */
 .paso-panel {
-   border-radius: 1.25rem; border: 1px solid var(--line); background: linear-gradient(150deg, var(--card), var(--surface));
+   border: 1px solid var(--line); background: linear-gradient(150deg, var(--card), var(--surface));
    padding: 1.75rem; min-height: 100%;
 }
 .paso-panel-num {
-   position: absolute; right: 1.25rem; bottom: -1.5rem; z-index: -1; font-size: clamp(5rem, 14vw, 11rem); font-weight: 600; line-height: 1;
+   position: absolute; right: 1.25rem; bottom: -1.5rem; z-index: -1; font-size: clamp(5rem, 14vw, 11rem); font-weight: 500; line-height: 1;
    letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--hpe) 35%, transparent);
    transition: transform 0.9s var(--ease-out-expo), -webkit-text-stroke-color 0.4s;
 }
 .paso-panel:hover .paso-panel-num { -webkit-text-stroke-color: color-mix(in oklab, var(--hpe) 70%, transparent); transform: translateY(-4px); }
 .paso-panel-icono {
-   position: relative; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 0.9rem;
+   position: relative; display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
    background: var(--hpe-tint); color: var(--hpe-deep); transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease-out-expo);
 }
-.paso-panel-icono svg { width: 1.6rem; height: 1.6rem; }
+.paso-panel-icono svg { width: 2.25rem; height: 2.25rem; }
 .paso-panel:hover .paso-panel-icono { background: var(--hpe); color: var(--on-hpe); transform: rotate(-6deg) scale(1.05); }
 
 .pasos-lista { position: relative; flex-direction: column; gap: 0.75rem; align-self: center; }
 /* Riel vertical que une los números. */
 .pasos-lista::before { content: ""; position: absolute; left: 1.95rem; top: 2rem; bottom: 2rem; width: 2px; background: var(--line); }
 .paso-tab {
-   position: relative; display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1rem; border-radius: 1rem; text-align: left;
+   position: relative; display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1rem; text-align: left;
    color: var(--ink-soft); border: 1px solid transparent; transition: background-color 0.3s, border-color 0.3s, color 0.3s;
 }
 .paso-tab:hover { color: var(--ink); background: color-mix(in oklab, var(--card) 60%, transparent); }
 .paso-tab.is-activo { color: var(--ink); background: var(--card); border-color: var(--line); box-shadow: 0 14px 30px -22px color-mix(in oklab, var(--hpe) 80%, transparent); }
 .paso-tab-num {
-   position: relative; z-index: 1; display: grid; place-items: center; flex-shrink: 0; width: 1.9rem; height: 1.9rem; border-radius: 9999px;
-   border: 1.5px solid var(--line-strong); background: var(--surface); font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums;
+   position: relative; z-index: 1; display: grid; place-items: center; flex-shrink: 0; width: 1.9rem; height: 1.9rem;
+   border: 1.5px solid var(--line-strong); background: var(--surface); font-size: 0.72rem; font-weight: 500; font-variant-numeric: tabular-nums;
    transition: background-color 0.4s, border-color 0.4s, color 0.4s, box-shadow 0.4s;
 }
 .paso-tab.is-activo .paso-tab-num { background: var(--hpe); border-color: var(--hpe); color: var(--on-hpe); box-shadow: 0 0 0 6px color-mix(in oklab, var(--hpe) 18%, transparent); }
 .paso-tab-texto { flex: 1; min-width: 0; }
-.paso-tab-barra { display: block; margin-top: 0.6rem; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; opacity: 0; transition: opacity 0.3s; }
+.paso-tab-barra { display: block; margin-top: 0.6rem; height: 3px; background: var(--line); overflow: hidden; opacity: 0; transition: opacity 0.3s; }
 .paso-tab-barra > span { display: block; height: 100%; background: var(--hpe); transform: scaleX(0); transform-origin: left; }
 .paso-tab.is-activo .paso-tab-barra { opacity: 1; }
 .paso-tab.is-activo .paso-tab-barra > span { transform: none; }
@@ -369,23 +392,23 @@
 
 /* Tarjetas de perfiles (Para quién): ícono, número contorneado de fondo y línea inferior que crece al pasar el cursor. */
 .perfil-card {
-   display: flex; flex-direction: column; min-height: 17rem; padding: 1.75rem; border-radius: 1.25rem;
+   display: flex; flex-direction: column; min-height: 17rem; padding: 1.75rem;
    border: 1px solid var(--line); background: linear-gradient(165deg, var(--card) 55%, color-mix(in oklab, var(--hpe) 7%, var(--card)));
 }
 .perfil-num {
-   position: absolute; top: 0.75rem; right: 1rem; z-index: -1; font-size: 4.5rem; font-weight: 600; line-height: 1; letter-spacing: -0.05em;
+   position: absolute; top: 0.75rem; right: 1rem; z-index: -1; font-size: 4.5rem; font-weight: 500; line-height: 1; letter-spacing: -0.05em;
    color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--hpe) 30%, transparent);
    transition: -webkit-text-stroke-color 0.4s, transform 0.7s var(--ease-out-expo);
 }
 .perfil-icono {
-   position: relative; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 0.9rem;
+   position: relative; display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
    background: var(--hpe-tint); color: var(--hpe-deep);
    transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease-out-expo), box-shadow 0.5s;
 }
-.perfil-icono svg { width: 1.6rem; height: 1.6rem; }
+.perfil-icono svg { width: 2.25rem; height: 2.25rem; }
 .perfil-linea { margin-top: auto; padding-top: 1.5rem; }
 .perfil-linea::after {
-   content: ""; display: block; height: 2px; width: 2.5rem; border-radius: 2px; background: color-mix(in oklab, var(--hpe) 45%, transparent);
+   content: ""; display: block; height: 2px; width: 2.5rem; background: color-mix(in oklab, var(--hpe) 45%, transparent);
    transition: width 0.7s var(--ease-out-expo), background-color 0.4s;
 }
 .perfil-card:hover .perfil-num { -webkit-text-stroke-color: color-mix(in oklab, var(--hpe) 70%, transparent); transform: translateY(-3px) scale(1.05); }
@@ -394,18 +417,18 @@
 
 /* Speakers: tarjeta-botón que abre el perfil en un <dialog>. */
 .spk-card {
-   display: flex; align-items: center; gap: 1.25rem; width: 100%; height: 100%; padding: 1.5rem; border-radius: 1.25rem; cursor: pointer;
+   display: flex; align-items: center; gap: 1.25rem; width: 100%; height: 100%; padding: 1.5rem; cursor: pointer;
    border: 1px solid var(--line); background: var(--card); color: var(--ink);
 }
 .spk-avatar {
-   position: relative; display: grid; place-items: center; flex-shrink: 0; width: 4rem; height: 4rem; overflow: hidden; border-radius: 9999px;
+   position: relative; display: grid; place-items: center; flex-shrink: 0; width: 4rem; height: 4rem; overflow: hidden;
    background: var(--hpe-tint); color: var(--hpe-deep); font-size: 1.125rem; font-weight: 500;
    box-shadow: 0 0 0 0 color-mix(in oklab, var(--hpe) 30%, transparent); transition: box-shadow 0.5s var(--ease-out-expo), background-color 0.4s, color 0.4s;
 }
 .spk-avatar-lg { width: 5.5rem; height: 5.5rem; font-size: 1.6rem; }
 /* Fotos cuadradas: sin zoom para no cortar la cabeza en retratos cerrados; se ancla arriba. */
 .spk-foto { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
-.spk-ver { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.75rem; font-size: 0.8rem; font-weight: 600; color: var(--hpe-text); }
+.spk-ver { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.75rem; font-size: 0.8rem; font-weight: 500; color: var(--hpe-text); }
 .spk-ver svg { width: 0.9rem; height: 0.9rem; transition: transform 0.4s var(--ease-out-expo); }
 .spk-card:hover .spk-avatar, .spk-card:focus-visible .spk-avatar { background: var(--hpe); color: var(--on-hpe); box-shadow: 0 0 0 6px color-mix(in oklab, var(--hpe) 18%, transparent); }
 .spk-card:hover .spk-ver svg, .spk-card:focus-visible .spk-ver svg { transform: translateX(4px); }
@@ -415,7 +438,7 @@
    y la cabecera con el botón de cerrar queda fija. */
 .spk-modal {
    width: min(54rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow: hidden;
-   border: 1px solid var(--line); border-radius: 1.25rem; background: var(--card); color: var(--ink);
+   border: 1px solid var(--line); background: var(--card); color: var(--ink);
    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.45);
 }
 .spk-modal[open] { display: flex; flex-direction: column; }
@@ -426,19 +449,19 @@
 .spk-modal-cuerpo { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.5rem 1.5rem; display: grid; gap: 1.25rem; }
 .spk-h { margin-top: 1.1rem; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
 .spk-chip {
-   display: inline-flex; padding: 0.15rem 0.6rem; border-radius: 9999px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em;
+   display: inline-flex; padding: 0.15rem 0.6rem; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.04em;
    border: 1px dashed color-mix(in oklab, var(--hpe) 60%, transparent); color: var(--hpe-text);
 }
 .spk-cerrar {
-   position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.6rem;
+   position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
    color: var(--ink-soft); transition: background-color 0.3s, color 0.3s;
 }
 .spk-cerrar:hover { background: var(--surface); color: var(--ink); }
 .spk-cerrar svg { width: 1.25rem; height: 1.25rem; }
-.spk-sesion { padding: 1rem 1.1rem; border-radius: 0.9rem; background: var(--surface); border: 1px solid var(--line); }
+.spk-sesion { padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--line); }
 .spk-punto {
-   display: grid; place-items: center; flex-shrink: 0; width: 1.45rem; height: 1.45rem; margin-top: 0.05rem; border-radius: 0.45rem;
-   background: var(--hpe-tint); color: var(--hpe-deep); font-size: 0.7rem; font-weight: 600;
+   display: grid; place-items: center; flex-shrink: 0; width: 1.45rem; height: 1.45rem; margin-top: 0.05rem;
+   background: var(--hpe-tint); color: var(--hpe-deep); font-size: 0.7rem; font-weight: 500;
 }
 .spk-modal .spk-avatar-lg { width: 4.5rem; height: 4.5rem; }
 @media (min-width: 768px) {
@@ -447,7 +470,7 @@
    .spk-modal-cabecera { padding: 1.5rem 4rem 1.5rem 1.75rem; }
 }
 @media (max-width: 639px) {
-   .spk-modal { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); border-radius: 1rem; }
+   .spk-modal { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); }
    .spk-modal .spk-avatar-lg { width: 3.5rem; height: 3.5rem; }
    .spk-modal-cabecera { gap: 0.75rem; padding: 0.85rem 3.25rem 0.85rem 0.9rem; }
    .spk-modal-cabecera h3 { font-size: 1.15rem; line-height: 1.3; }
@@ -461,14 +484,15 @@
 }
 
 /* Acreditación: tarjetas con efecto, ícono que se rellena y barra del umbral que se llena al aparecer. */
-.acc-card { display: flex; flex-direction: column; padding: 1.75rem; border-radius: 1.25rem; border: 1px solid var(--line); background: var(--card); }
+.acc-card { display: flex; flex-direction: column; padding: 1.75rem; border: 1px solid var(--line); background: var(--card); }
 @media (min-width: 768px) { .acc-card { padding: 2.25rem; } }
 .acc-valor { font-size: 3rem; font-weight: 300; letter-spacing: -0.03em; line-height: 1; color: var(--hpe-text); transition: transform 0.6s var(--ease-out-expo); transform-origin: left bottom; }
 .acc-icono {
-   display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.85rem; background: var(--hpe-tint); color: var(--hpe-deep);
+   display: grid; place-items: center; width: 3rem; height: 3rem; background: var(--hpe-tint); color: var(--hpe-deep);
    transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease-out-expo), box-shadow 0.5s;
 }
-.acc-barra { position: relative; display: block; height: 6px; margin-top: auto; border-radius: 6px; background: var(--line); overflow: hidden; }
+.acc-icono svg { width: 2.1rem; height: 2.1rem; }
+.acc-barra { position: relative; display: block; height: 6px; margin-top: auto; background: var(--line); overflow: hidden; }
 .acc-card > p { margin-bottom: 1.75rem; }
 .acc-barra > span {
    position: absolute; inset: 0; border-radius: inherit; transform-origin: left; transform: scaleX(var(--meta, 1));
@@ -482,7 +506,7 @@
 /* Preguntas frecuentes: tarjetas-acordeón con ícono; la abierta se marca con acento verde a la izquierda. */
 .faq-lista { display: grid; gap: 0.75rem; }
 .faq-item {
-   border-radius: 1.1rem; border: 1px solid var(--line); background: var(--card);
+   border: 1px solid var(--line); background: var(--card);
    transition: border-color 0.4s, background-color 0.4s, box-shadow 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
 }
 .faq-item::after { top: 0; bottom: 0; left: 0; right: auto; width: 3px; height: auto; transform: scaleY(0); transform-origin: top; }
@@ -494,10 +518,10 @@
 }
 .faq-item:hover .faq-pregunta { color: var(--hpe-text); }
 .faq-icono {
-   display: grid; place-items: center; flex-shrink: 0; width: 2.6rem; height: 2.6rem; border-radius: 0.75rem;
+   display: grid; place-items: center; flex-shrink: 0; width: 2.6rem; height: 2.6rem;
    background: var(--hpe-tint); color: var(--hpe-deep); transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease-out-expo);
 }
-.faq-icono svg { width: 1.3rem; height: 1.3rem; }
+.faq-icono svg { width: 1.85rem; height: 1.85rem; }
 .faq-item[open] .faq-icono, .faq-item:hover .faq-icono { background: var(--hpe); color: var(--on-hpe); }
 .faq-item:hover .faq-icono { transform: rotate(-6deg) scale(1.05); }
 .faq-respuesta { max-width: 65ch; padding: 0 1.25rem 1.4rem calc(1.25rem + 2.6rem + 1rem); line-height: 1.7; color: var(--ink-soft); }
@@ -578,13 +602,13 @@ dialog[open]::backdrop { background: rgb(5 8 12 / 0.55); backdrop-filter: blur(6
 
 /* ===== Indicador + / − de acordeones (FAQ, sesiones, PAVIS) ===== */
 .mas-menos {
-   position: relative; display: grid; flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+   position: relative; display: grid; flex-shrink: 0; width: 2.25rem; height: 2.25rem;
    border: 1px solid var(--line); color: var(--ink-soft);
    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
 }
 .mas-menos::before, .mas-menos::after {
    content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.8px; margin: -0.9px 0 0 -6px;
-   background: currentColor; border-radius: 2px; transition: transform 0.35s var(--ease-out-expo);
+   background: currentColor; transition: transform 0.35s var(--ease-out-expo);
 }
 .mas-menos::after { transform: rotate(90deg); }
 details[open] > summary .mas-menos { background: var(--hpe); border-color: var(--hpe); color: var(--on-hpe); }

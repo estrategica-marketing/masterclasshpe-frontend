@@ -34,14 +34,25 @@ const t = useT(lang);
                      </span>
                      <span class="mas-menos mt-1" aria-hidden="true"></span>
                   </summary>
-                  <ul class="stagger-open grid gap-3 pb-7 md:ml-[6.5rem] md:grid-cols-3">
+                  <ul class="stagger-open grid gap-3 md:ml-[6.5rem] md:grid-cols-3">
                      {([1, 2, 3] as const).map((p) => (
-                        <li class="flex gap-3 rounded-2xl border border-line bg-card p-5 text-sm leading-relaxed text-ink-soft">
-                           <span class="font-semibold text-hpe-dark tabular-nums" aria-hidden="true">{p}</span>
+                        <li class="flex gap-3 border border-line bg-card p-5 text-sm leading-relaxed text-ink-soft">
+                           <span class="font-medium text-hpe-dark tabular-nums" aria-hidden="true">{p}</span>
                            <span>{t(`s${n}-p${p}`)}</span>
                         </li>
                      ))}
                   </ul>
+                  <div class="pt-8 pb-9 md:ml-[6.5rem]">
+                     <h3 class="font-medium md:text-lg">{t("prog-benefits")}</h3>
+                     <ul class="stagger-open mt-4 grid gap-5 md:grid-cols-3 md:gap-3">
+                        {([1, 2, 3] as const).map((b) => (
+                           <li class="border-l-2 border-hpe pl-4 text-sm leading-relaxed">
+                              <span class="block font-medium text-ink">{t(`s${n}-b${b}-h`)}</span>
+                              <span class="mt-1 block text-ink-soft">{t(`s${n}-b${b}-p`)}</span>
+                           </li>
+                        ))}
+                     </ul>
+                  </div>
                </details>
             ))
          }

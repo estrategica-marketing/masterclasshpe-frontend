@@ -53,16 +53,6 @@ export const quiz: Record<Lang, Pregunta[]> = {
          explanation: "Los equipos directivos deciden sobre impacto, riesgo e inversión; la conversación debe partir de ahí.",
       },
       {
-         category: "Servicios de datos y arquitectura",
-         question: "Al dimensionar una solución de datos, ¿qué criterio fortalece la propuesta?",
-         options: [
-            { text: "A · Elegir la mayor capacidad disponible por si acaso", correct: false },
-            { text: "B · Considerar el crecimiento de datos, la protección y la continuidad junto con su costo total", correct: true },
-            { text: "C · Ignorar la protección de datos para reducir el costo inicial", correct: false },
-         ],
-         explanation: "Un dimensionamiento consultivo equilibra crecimiento, resiliencia y costo total de propiedad.",
-      },
-      {
          category: "Liderazgo comercial y cierre",
          question: "¿Qué hace más sólida una propuesta ejecutiva en una oportunidad compleja?",
          options: [
@@ -71,6 +61,16 @@ export const quiz: Record<Lang, Pregunta[]> = {
             { text: "C · Prometer resultados sin analizar la situación del cliente", correct: false },
          ],
          explanation: "Las propuestas ejecutivas se sostienen en datos, valor y una gestión clara de riesgos.",
+      },
+      {
+         category: "Servicios de datos y arquitectura",
+         question: "Al dimensionar una solución de datos, ¿qué criterio fortalece la propuesta?",
+         options: [
+            { text: "A · Elegir la mayor capacidad disponible por si acaso", correct: false },
+            { text: "B · Considerar el crecimiento de datos, la protección y la continuidad junto con su costo total", correct: true },
+            { text: "C · Ignorar la protección de datos para reducir el costo inicial", correct: false },
+         ],
+         explanation: "Un dimensionamiento consultivo equilibra crecimiento, resiliencia y costo total de propiedad.",
       },
    ],
    en: [
@@ -115,16 +115,6 @@ export const quiz: Record<Lang, Pregunta[]> = {
          explanation: "Executive teams decide on impact, risk and investment; the conversation should start there.",
       },
       {
-         category: "Data services and architecture",
-         question: "When sizing a data solution, which criterion strengthens the proposal?",
-         options: [
-            { text: "A · Choosing the largest available capacity just in case", correct: false },
-            { text: "B · Considering data growth, protection and continuity together with total cost", correct: true },
-            { text: "C · Skipping data protection to lower the upfront cost", correct: false },
-         ],
-         explanation: "Consultative sizing balances growth, resilience and total cost of ownership.",
-      },
-      {
          category: "Sales leadership and closing",
          question: "What makes an executive proposal stronger in a complex opportunity?",
          options: [
@@ -133,6 +123,16 @@ export const quiz: Record<Lang, Pregunta[]> = {
             { text: "C · Promising results without analyzing the client’s situation", correct: false },
          ],
          explanation: "Executive proposals rest on data, value and clear risk management.",
+      },
+      {
+         category: "Data services and architecture",
+         question: "When sizing a data solution, which criterion strengthens the proposal?",
+         options: [
+            { text: "A · Choosing the largest available capacity just in case", correct: false },
+            { text: "B · Considering data growth, protection and continuity together with total cost", correct: true },
+            { text: "C · Skipping data protection to lower the upfront cost", correct: false },
+         ],
+         explanation: "Consultative sizing balances growth, resilience and total cost of ownership.",
       },
    ],
 };

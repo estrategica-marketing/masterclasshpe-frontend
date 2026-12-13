@@ -14,6 +14,7 @@ const { lang, home = true } = Astro.props;
 const t = useT(lang);
 const base = `/${lang}/`;
 const href = (ancla: string) => (home ? `#${ancla}` : `${base}#${ancla}`);
+// Sin "Iniciar sesión" en esta fase, por indicación del cliente; /login sigue disponible para administradores.
 // Orden y nombres de la diap. 3: Inicio | Mercado | Enfoque consultivo | Para quién (audiencia) | Programa | Speakers | Acreditación | Preguntas | [Regístrate]
 const links = [
    ["hero", "nav-home"],
@@ -43,9 +44,9 @@ const rutaOtro = Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, `/${otro}`) + 
                <Image src={logoRev} alt="" width={168} class="hidden h-6 w-auto dark:block" loading="eager" />
             </span>
             <span class="h-7 w-px shrink-0 bg-line" aria-hidden="true"></span>
-            <span class="truncate text-[13px] font-semibold tracking-[0.16em] whitespace-nowrap sm:hidden">MASTER CLASS</span>
+            <span class="truncate text-[12px] font-medium tracking-[0.06em] whitespace-nowrap sm:hidden">MASTER CLASS</span>
             <span class="hidden min-w-0 overflow-hidden leading-tight sm:block">
-               <span class="block truncate text-[13px] font-semibold tracking-[0.2em] whitespace-nowrap">MASTER CLASS</span>
+               <span class="block truncate text-[13px] font-medium tracking-[0.2em] whitespace-nowrap">MASTER CLASS</span>
                <span class="block text-[11px] whitespace-nowrap text-muted">{t("brand-subtitle")}</span>
             </span>
          </a>
@@ -67,18 +68,17 @@ const rutaOtro = Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, `/${otro}`) + 
             </ul>
          </nav>
          <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <a href={`${base}login`} class="btn btn-ghost btn-sm hidden lg:inline-flex">{t("nav-login")}</a>
             <a href={href("registro")} class="btn btn-primary btn-sm hidden min-[360px]:inline-flex max-[1279px]:group-[.menu-open]/nav:invisible" data-track="cta" data-track-ubicacion="header">{t("nav-cta")}</a>
             <a
                href={rutaOtro}
-               class="hidden size-10 sm:grid place-items-center rounded-lg border border-line px-2.5 text-[11px] font-semibold tracking-wider text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+               class="hidden size-10 sm:grid place-items-center border border-line px-2.5 text-[11px] font-medium tracking-wider text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
                hreflang={otro}
                aria-label={otro === "en" ? "Switch to English" : "Cambiar a español"}>{otro.toUpperCase()}</a
             >
             <span class="hidden sm:contents"><ThemeToggle /></span>
             <button
                id="navToggle"
-               class="grid size-11 place-items-center rounded-lg text-ink hover:bg-surface min-[1280px]:hidden"
+               class="grid size-11 place-items-center text-ink hover:bg-surface min-[1280px]:hidden"
                aria-label={t("nav-menu")}
                aria-expanded="false"
                aria-controls="navDrawer"
@@ -111,7 +111,7 @@ const rutaOtro = Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, `/${otro}`) + 
                         <a
                            href={href(ancla)}
                            data-seccion={ancla}
-                           class="nav-link nav-card flex min-h-12 items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-[15px] font-medium text-ink shadow-sm transition-colors hover:border-hpe/60"
+                           class="nav-link nav-card flex min-h-12 items-center justify-between gap-3 border border-line bg-surface px-4 py-3 text-[15px] font-medium text-ink shadow-sm transition-colors hover:border-hpe/60"
                         >
                            {t(key)}
                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-muted" aria-hidden="true">
@@ -122,11 +122,10 @@ const rutaOtro = Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, `/${otro}`) + 
                   ))
                }
             </ul>
-            <div class="mt-4 flex items-center gap-2 border-t border-line pt-4">
-               <a href={`${base}login`} class="nav-link btn btn-secondary btn-sm flex-1">{t("nav-login")}</a>
+            <div class="mt-4 flex items-center gap-2 border-t border-line pt-4 sm:hidden">
                <a
                   href={rutaOtro}
-                  class="grid size-11 shrink-0 place-items-center rounded-lg border border-line text-[11px] font-semibold tracking-wider text-ink-soft sm:hidden"
+                  class="grid size-11 shrink-0 place-items-center border border-line text-[11px] font-medium tracking-wider text-ink-soft sm:hidden"
                   hreflang={otro}
                   aria-label={otro === "en" ? "Switch to English" : "Cambiar a español"}>{otro.toUpperCase()}</a
                >
