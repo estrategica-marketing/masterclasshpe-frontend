@@ -53,7 +53,7 @@ export const quiz: Record<Lang, Pregunta[]> = {
          explanation: "Los equipos directivos deciden sobre impacto, riesgo e inversión; la conversación debe partir de ahí.",
       },
       {
-         category: "Liderazgo comercial y cierre",
+         category: "Liderazgo estratégico",
          question: "¿Qué hace más sólida una propuesta ejecutiva en una oportunidad compleja?",
          options: [
             { text: "A · Un caso de negocio sustentado en datos, con riesgos identificados y su mitigación", correct: true },
@@ -115,7 +115,7 @@ export const quiz: Record<Lang, Pregunta[]> = {
          explanation: "Executive teams decide on impact, risk and investment; the conversation should start there.",
       },
       {
-         category: "Sales leadership and closing",
+         category: "Strategic leadership",
          question: "What makes an executive proposal stronger in a complex opportunity?",
          options: [
             { text: "A · A data-backed business case with identified risks and how to mitigate them", correct: true },

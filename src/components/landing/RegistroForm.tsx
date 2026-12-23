@@ -29,7 +29,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
    const exito = useRef<HTMLHeadingElement>(null);
 
    // Mensaje por campo (diap. 22). null = válido.
-   const errorDe = (k: Campo, d = datos, c = compromiso, p = privacidad, w = whatsapp): string | null => {
+   const errorDe = (k: Campo, d = datos, c = compromiso, p = privacidad): string | null => {
       switch (k) {
          case "nombre_completo":
          case "empresa":
@@ -46,8 +46,6 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
             return c ? null : t("err-commitment");
          case "privacidad":
             return p ? null : t("err-privacy");
-         case "whatsapp":
-            return w ? null : t("err-whatsapp");
          default:
             return null;
       }
@@ -86,7 +84,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
    const enviar = async (ev: { preventDefault(): void }) => {
       ev.preventDefault();
       setErrorApi(null);
-      const campos: Campo[] = ["nombre_completo", "email", "telefono", "empresa", "puesto", "canal_invitacion", "compromiso", "privacidad", "whatsapp"];
+      const campos: Campo[] = ["nombre_completo", "email", "telefono", "empresa", "puesto", "canal_invitacion", "compromiso", "privacidad"];
       const e: Partial<Record<Campo, string>> = {};
       for (const k of campos) {
          const msg = errorDe(k);
@@ -101,7 +99,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
       setEnviando(true);
       try {
          // El consentimiento de privacidad se valida sólo en el cliente (no se envía al backend).
-         await api("/auth/registro", "POST", { ...datos, acepta_compromiso: true, acepta_whatsapp: true, idioma: lang });
+         await api("/auth/registro", "POST", { ...datos, acepta_compromiso: true, acepta_whatsapp: whatsapp, idioma: lang });
          track("form_submit", { resultado: "ok", canal: datos.canal_invitacion, rol: datos.puesto });
          setListo(true);
       } catch (err) {
@@ -135,6 +133,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
       valor: boolean,
       setValor: (v: boolean) => void,
       contenido: ReactNode,
+      obligatoria = true,
    ) => (
       <div>
          <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm text-ink-soft">
@@ -148,7 +147,7 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
                className="mt-0.5 size-5 shrink-0 accent-hpe"
                aria-invalid={errores[campo] ? true : undefined}
                aria-describedby={errores[campo] ? `err-${campo}` : undefined}
-               aria-required="true"
+               aria-required={obligatoria ? "true" : undefined}
             />
             <span>{contenido}</span>
          </label>
@@ -257,7 +256,8 @@ export default function RegistroForm({ lang }: { lang: Lang }) {
                   {t("check-privacy-post")}
                </>,
             )}
-            {check("whatsapp", whatsapp, setWhatsapp, t("check-whatsapp"))}
+            {/* Opcional: Advisory Board Regional y comunidad de WhatsApp. */}
+            {check("whatsapp", whatsapp, setWhatsapp, t("check-whatsapp"), false)}
          </div>
          {Object.keys(errores).length > 0 && intento > 0 && (
             <p className="sr-only" role="alert">

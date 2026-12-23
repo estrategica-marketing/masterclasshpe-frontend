@@ -12,10 +12,26 @@ const t = useT(lang);
 
 <section id="registro" class="section bg-surface">
    <div class="container-x grid items-start gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-      <div class="lg:sticky lg:top-28">
+      <div>
          <span class="section-tag"><span class="h-px w-6 bg-hpe" aria-hidden="true"></span>{t("reg-tag")}</span>
          <h2 class:list={["section-title", claseTitular(t("reg-title"))]}>{t("reg-title")}</h2>
          <p class="mt-5 max-w-[52ch] text-lg leading-relaxed text-ink-soft">{t("reg-lead")}</p>
+         <!-- Advisory Board: contexto de la casilla opcional de la comunidad de WhatsApp del formulario. -->
+         <div class="adv" id="advisory-board">
+            <h3 class="text-xl font-medium">{t("adv-title")}</h3>
+            <p class="mt-3 max-w-[60ch] leading-relaxed text-ink-soft">{t("adv-p")}</p>
+            <h3 class="mt-7 text-lg font-medium">{t("adv-why")}</h3>
+            <p class="mt-3 max-w-[60ch] leading-relaxed text-ink-soft">{t("adv-why-p")}</p>
+            <ul class="adv-lista max-w-[60ch]">
+               {
+                  ([1, 2, 3, 4] as const).map((n) => (
+                     <li>
+                        <strong>{t(`adv${n}-h`)}</strong> {t(`adv${n}-p`)}
+                     </li>
+                  ))
+               }
+            </ul>
+         </div>
       </div>
       <div>
          <RegistroForm client:load lang={lang} />

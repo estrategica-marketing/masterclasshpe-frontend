@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import SectionHeader from "./SectionHeader.astro";
+import reconocimiento from "../../assets/reconocimiento.png";
 import Icono from "../ui/Icono.astro";
 import { useT, type Lang } from "../../i18n/ui";
 
@@ -9,12 +11,18 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 // Iconografía discreta de reconocimiento digital, sin sellos académicos (diap. 24).
+// La imagen es el formato del reconocimiento entregado por el cliente (Docs/Diploma.pdf), como vista de ejemplo.
 ---
 
 <section id="acreditacion" class="section bg-surface">
    <div class="container-x">
       <SectionHeader tag={t("acc-tag")} title={t("acc-title")} lead={t("acc-lead")} />
-      <div class="mx-auto mt-14 grid max-w-5xl gap-4 md:grid-cols-2">
+      <div class="mx-auto mt-14 grid max-w-6xl items-center gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+         <figure class="acc-figura reveal">
+            <Image src={reconocimiento} alt={t("acc-img-alt")} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 560px, 92vw" loading="lazy" />
+            <figcaption>{t("acc-img-pie")}</figcaption>
+         </figure>
+         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
          {
             ([1, 2] as const).map((n) => (
                <article class="reveal acc-card fx-card" style={`--d:${n - 1}; --meta:${n === 1 ? 1 : 0.8}`}>
@@ -31,6 +39,7 @@ const t = useT(lang);
                </article>
             ))
          }
+         </div>
       </div>
    </div>
 </section>

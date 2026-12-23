@@ -104,7 +104,7 @@ export const landing = {
       "prog-tag": "Programa académico",
       "prog-title": "Seis sesiones para ampliar tu visión de negocio",
       "prog-lead":
-         "Conoce las perspectivas de ejecutivos de HPE sobre virtualización, nube híbrida, soluciones de datos y oportunidades para el ecosistema de canales. Seis sesiones para conectar conocimiento tecnológico, estrategia y liderazgo consultivo.",
+         "Conoce las perspectivas de ejecutivos de HPE y de IDC sobre virtualización, nube híbrida, soluciones de datos y oportunidades para el ecosistema de canales. Seis sesiones para conectar conocimiento tecnológico, estrategia y liderazgo consultivo.",
       "prog-session": "Sesión",
       "prog-speaker": "Ponente",
       "prog-benefits": "¿Qué aprenderás?",
@@ -157,7 +157,7 @@ export const landing = {
       "s4-b2-p": "Comprende qué factores consideran los directivos al evaluar iniciativas de modernización.",
       "s4-b3-h": "Conversaciones C-Level",
       "s4-b3-p": "Desarrolla argumentos que traduzcan capacidades tecnológicas en valor de negocio.",
-      "s5-short": "Liderazgo comercial y cierre",
+      "s5-short": "Liderazgo estratégico",
       "s5-title": "Liderazgo comercial para oportunidades complejas",
       "s5-date": "19 de marzo de 2027",
       "s5-p1": "Negociación y gestión de cuentas en sectores público y privado.",
@@ -185,12 +185,14 @@ export const landing = {
       "spk-tag": "Speakers",
       "spk-title": "Conoce a nuestros speakers",
       "spk-lead":
-         "Ejecutivos de HPE compartirán su experiencia y perspectiva durante las seis sesiones de la Temporada 1. Esta sección presenta a los speakers y permite identificar rápidamente quién lidera cada módulo.",
+         "Ejecutivos de HPE y de IDC compartirán su experiencia y perspectiva durante las seis sesiones de la Temporada 1. Esta sección presenta a los speakers y permite identificar rápidamente quién lidera cada módulo.",
       "spk-ver": "Ver perfil",
       "spk-cerrar": "Cerrar",
       "spk-sesion": "Sesión",
       "spk-temas": "Temas de la sesión",
       "spk-bio-h": "Perfil",
+      "spk-destacados": "Lo más destacado",
+      "spk-linkedin": "Ver perfil en LinkedIn",
       "spk-preliminar": "Perfil preliminar",
       "spk-cargo-gen": "Ejecutivo/a de HPE · cargo por confirmar",
       "spk-bio-gen":
@@ -207,6 +209,9 @@ export const landing = {
       "acc2-v": "≥80%",
       "acc2-h": "Evaluación",
       "acc2-p": "Evaluación breve al finalizar cada módulo, con un mínimo aprobatorio del 80%.",
+      "acc-img-alt":
+         "Ejemplo del reconocimiento de participación y aprovechamiento de HPE Master Class 2027, con el logotipo de HPE y el espacio para el nombre del participante.",
+      "acc-img-pie": "Así se verá tu reconocimiento al completar el programa. Imagen de ejemplo.",
 
       "sim-tag": "Simulador",
       "sim-title": "Conoce la dinámica de evaluación",
@@ -231,7 +236,7 @@ export const landing = {
       "faq1-a":
          "No. Es un programa de formación consultiva centrado en tendencias, herramientas de diagnóstico y conversaciones de valor para el negocio.",
       "faq2-q": "¿Tiene costo?",
-      "faq2-a": "No. La participación es sin costo y mediante invitación de HPE o distribuidores autorizados.",
+      "faq2-a": "No. La participación es sin costo y mediante invitación exclusiva de HPE o distribuidores autorizados.",
       "faq3-q": "¿Cuánto dura?",
       "faq3-a": "Seis sesiones de una hora, con una frecuencia quincenal.",
       "faq4-q": "¿Qué necesito para acreditar?",
@@ -253,6 +258,23 @@ export const landing = {
       "reg-title": "Confirma tu participación",
       "reg-lead":
          "Si recibiste una invitación directa o a través de un distribuidor autorizado, completa tus datos profesionales para solicitar tu registro.",
+      "adv-title": "Sobre el Programa Advisory Board de HPE",
+      "adv-p":
+         "El Programa Advisory Board de Hewlett Packard Enterprise es un foro exclusivo de alto nivel diseñado para conectar a directores, líderes ejecutivos e ingenieros de preventa con los especialistas de HPE. En esta Master Class trasladamos esa visión estratégica a la práctica, ayudándote a traducir la evolución de la virtualización, la nube híbrida y las soluciones de datos en decisiones de negocio de alto impacto y nuevas oportunidades de valor para tus clientes.",
+      "adv-why": "¿Por qué formar parte del Advisory Board Regional de HPE?",
+      "adv-why-p":
+         "Unirte a esta iniciativa te integra a un círculo estratégico donde la experiencia técnica y la visión de negocio se potencian mutuamente:",
+      "adv1-h": "Networking ejecutivo y técnico.",
+      "adv1-p":
+         "Conecta directamente con directores, arquitectos e ingenieros de preventa líderes en la región para intercambiar mejores prácticas y retos reales.",
+      "adv2-h": "Acceso anticipado a tendencias.",
+      "adv2-p":
+         "Mantente a la vanguardia sobre la evolución de la nube híbrida, virtualización y gestión de datos antes de que lleguen al mercado masivo.",
+      "adv3-h": "Diálogo directo con expertos de HPE.",
+      "adv3-p":
+         "Participa en conversaciones abiertas con especialistas regionales y globales para resolver dudas complejas y alinear estrategias.",
+      "adv4-h": "Generación de oportunidades de negocio.",
+      "adv4-p": "Obtén herramientas y perspectivas clave para diseñar propuestas de mayor valor e impacto para tus clientes.",
       "label-name": "Nombre completo *",
       "label-email": "Correo corporativo *",
       "label-phone": "Número celular *",
@@ -274,9 +296,9 @@ export const landing = {
          "Conozco los requisitos de participación: completar las seis sesiones y obtener al menos 80% en las evaluaciones.",
       "check-privacy-pre": "He leído el ",
       "check-privacy-link": "Aviso de privacidad",
-      "check-privacy-post": " y autorizo el tratamiento de mis datos personales conforme a lo indicado",
+      "check-privacy-post": " y autorizo el tratamiento de mis datos personales conforme a lo indicado.",
       "check-whatsapp":
-         "Acepto formar parte de la comunidad de especialistas vía WhatsApp y recibir comunicaciones relacionadas con el programa.",
+         "Acepto ser parte del Advisory Board Regional de HPE y autorizo mi incorporación a la comunidad oficial de WhatsApp para recibir actualizaciones estratégicas, invitaciones exclusivas y contenido de valor de HPE.",
       "err-required": "Completa este campo para continuar",
       "err-email": "Ingresa un correo electrónico válido",
       "err-phone": "Ingresa un número celular válido, de al menos 10 dígitos",
@@ -284,7 +306,6 @@ export const landing = {
       "err-source": "Indica cómo recibiste tu invitación",
       "err-commitment": "Confirma que conoces los requisitos de participación",
       "err-privacy": "Debes aceptar el Aviso de privacidad para continuar",
-      "err-whatsapp": "Debes aceptar formar parte de la comunidad vía WhatsApp para continuar",
       "err-technical": "No pudimos enviar tu solicitud. Intenta nuevamente",
       "err-summary": "Revisa los campos marcados para continuar.",
       "submit-btn": "Registrar mi participación",
@@ -462,7 +483,7 @@ export const landing = {
       "s4-b2-p": "Understand what executives consider when evaluating modernization initiatives.",
       "s4-b3-h": "C-level conversations",
       "s4-b3-p": "Develop arguments that translate technology capabilities into business value.",
-      "s5-short": "Sales leadership and closing",
+      "s5-short": "Strategic leadership",
       "s5-title": "Sales leadership for complex opportunities",
       "s5-date": "March 19, 2027",
       "s5-p1": "Negotiation and account management in the public and private sectors.",
@@ -490,12 +511,14 @@ export const landing = {
       "spk-tag": "Speakers",
       "spk-title": "Meet our speakers",
       "spk-lead":
-         "HPE executives will share their experience and perspective throughout the six sessions of Season 1. This section introduces the speakers so you can quickly see who leads each module.",
+         "HPE and IDC executives will share their experience and perspective throughout the six sessions of Season 1. This section introduces the speakers so you can quickly see who leads each module.",
       "spk-ver": "View profile",
       "spk-cerrar": "Close",
       "spk-sesion": "Session",
       "spk-temas": "Session topics",
       "spk-bio-h": "Profile",
+      "spk-destacados": "Highlights",
+      "spk-linkedin": "View LinkedIn profile",
       "spk-preliminar": "Preliminary profile",
       "spk-cargo-gen": "HPE executive · title to be confirmed",
       "spk-bio-gen":
@@ -512,6 +535,9 @@ export const landing = {
       "acc2-v": "≥80%",
       "acc2-h": "Assessment",
       "acc2-p": "A brief assessment at the end of each module, with a minimum passing score of 80%.",
+      "acc-img-alt":
+         "Sample of the HPE Master Class 2027 recognition of participation and achievement, with the HPE logo and a space for the participant’s name.",
+      "acc-img-pie": "This is what your recognition will look like when you complete the program. Sample image (issued in Spanish).",
 
       "sim-tag": "Simulator",
       "sim-title": "Get to know the assessment format",
@@ -535,7 +561,7 @@ export const landing = {
       "faq1-a":
          "No. It is a consultative training program focused on trends, diagnostic tools and value conversations for the business.",
       "faq2-q": "Is there a cost?",
-      "faq2-a": "No. Participation is free of charge and by invitation from HPE or authorized distributors.",
+      "faq2-a": "No. Participation is free of charge and by exclusive invitation from HPE or authorized distributors.",
       "faq3-q": "How long does it last?",
       "faq3-a": "Six one-hour sessions, held every two weeks.",
       "faq4-q": "What do I need to get accredited?",
@@ -556,6 +582,23 @@ export const landing = {
       "reg-title": "Confirm your participation",
       "reg-lead":
          "If you received a direct invitation or one through an authorized distributor, fill in your professional details to request your registration.",
+      "adv-title": "About the HPE Advisory Board Program",
+      "adv-p":
+         "The Hewlett Packard Enterprise Advisory Board Program is an exclusive, high-level forum designed to connect directors, executive leaders and pre-sales engineers with HPE specialists. In this Master Class we put that strategic vision into practice, helping you translate the evolution of virtualization, hybrid cloud and data solutions into high-impact business decisions and new value opportunities for your customers.",
+      "adv-why": "Why join the HPE Regional Advisory Board?",
+      "adv-why-p":
+         "Joining this initiative brings you into a strategic circle where technical expertise and business vision strengthen each other:",
+      "adv1-h": "Executive and technical networking.",
+      "adv1-p":
+         "Connect directly with leading directors, architects and pre-sales engineers in the region to exchange best practices and real challenges.",
+      "adv2-h": "Early access to trends.",
+      "adv2-p":
+         "Stay ahead on the evolution of hybrid cloud, virtualization and data management before they reach the mass market.",
+      "adv3-h": "Direct dialogue with HPE experts.",
+      "adv3-p":
+         "Take part in open conversations with regional and global specialists to resolve complex questions and align strategies.",
+      "adv4-h": "Business opportunity generation.",
+      "adv4-p": "Get key tools and insights to design proposals with greater value and impact for your customers.",
       "label-name": "Full name *",
       "label-email": "Corporate email *",
       "label-phone": "Mobile number *",
@@ -577,9 +620,9 @@ export const landing = {
          "I understand the participation requirements: complete all six sessions and score at least 80% on the assessments.",
       "check-privacy-pre": "I have read the ",
       "check-privacy-link": "Privacy notice",
-      "check-privacy-post": " and authorize the processing of my personal data as described",
+      "check-privacy-post": " and authorize the processing of my personal data as described.",
       "check-whatsapp":
-         "I agree to join the specialist community via WhatsApp and to receive communications related to the program.",
+         "I agree to be part of the HPE Regional Advisory Board and authorize being added to the official WhatsApp community to receive strategic updates, exclusive invitations and valuable content from HPE.",
       "err-required": "Complete this field to continue",
       "err-email": "Enter a valid email address",
       "err-phone": "Enter a valid mobile number with at least 10 digits",
@@ -587,7 +630,6 @@ export const landing = {
       "err-source": "Tell us how you received your invitation",
       "err-commitment": "Confirm that you understand the participation requirements",
       "err-privacy": "You must accept the Privacy notice to continue",
-      "err-whatsapp": "You must agree to join the WhatsApp community to continue",
       "err-technical": "We couldn’t send your request. Please try again",
       "err-summary": "Please review the highlighted fields to continue.",
       "submit-btn": "Register my participation",
@@ -618,7 +660,7 @@ export type LandingKey = keyof typeof landing.es;
 // Sesiones en el orden del programa; el mismo orden se usa en Speakers y en el footer.
 export const SESIONES = [
    { n: 1, speaker: "Luis Pablo Alcalá" },
-   { n: 2, speaker: "Alejandro Florean" },
+   { n: 2, speaker: "Alejandro Floreán" },
    { n: 3, speaker: "Erika Araujo" },
    { n: 4, speaker: "Alfredo Yepez" },
    { n: 5, speaker: "Ana Fernández Aberturas" },
