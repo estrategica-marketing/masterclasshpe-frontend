@@ -1,0 +1,14 @@
+---
+// Íconos entregados por el cliente (Docs/Archivo.zip, 2026-12-11), numerados por orden de aparición en la landing.
+// Heredan el color del texto. El 10 no venía en SVG: su trazo se extrajo del archivo de Illustrator.
+interface Props {
+   n: number;
+}
+const svgs = import.meta.glob<string>("../../assets/iconos/*.svg", { query: "?raw", import: "default", eager: true });
+const svg = svgs[`../../assets/iconos/${String(Astro.props.n).padStart(2, "0")}.svg`];
+if (!svg) throw new Error(`No existe el ícono ${Astro.props.n}`);
+// El dibujo ocupa ~80% del lienzo original: se recorta el margen para que se lea en tamaños chicos.
+const html = svg.replace('viewBox="0 0 128.78 128.78"', 'viewBox="9 9 110.78 110.78"');
+---
+
+<Fragment set:html={html} />

@@ -19,6 +19,7 @@ export interface Usuario {
    telefono: string | null;
    pais: string | null;
    acepta_compromiso: boolean;
+   acepta_whatsapp: boolean;
    idioma: Idioma;
 }
 

@@ -19,7 +19,7 @@ export function ThemeToggleButton() {
             const r = e.currentTarget.getBoundingClientRect();
             alternarTema({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
          }}
-         className="relative grid size-9 place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+         className="relative grid size-9 place-items-center border border-line text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
          aria-label={oscuro ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
          title="Cambiar tema"
       >

@@ -1,5 +1,7 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
+import Icono from "../ui/Icono.astro";
+import { claseTitular } from "../../lib/titular";
 import { useT, type Lang } from "../../i18n/ui";
 
 interface Props {
@@ -9,12 +11,6 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const pasos = [1, 2, 3] as const;
 const fases = [1, 2, 3, 4] as const;
-// Íconos de trazo: lupa (diagnóstico), capas (estrategia), documento con check (propuesta).
-const iconos = [
-   '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
-   '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/>',
-   '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14.5l2 2 4-4"/>',
-];
 ---
 
 <section id="metodologias" class="section bg-surface">
@@ -49,7 +45,7 @@ const iconos = [
                      <section class="paso-panel fx-card" id={`paso-panel-${n}`} data-panel={n - 1} aria-labelledby={`paso-h-${n}`}>
                         <span class="paso-panel-num" aria-hidden="true">{num}</span>
                         <span class="paso-panel-icono" aria-hidden="true">
-                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={iconos[n - 1]} />
+                           <Icono n={n + 7} />
                         </span>
                         <h3 id={`paso-h-${n}`} class="relative mt-6 text-2xl font-medium text-hpe-dark md:text-3xl">
                            <span class="sr-only">{num}. </span>
@@ -65,13 +61,13 @@ const iconos = [
 
       <div class="mt-20 grid items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
          <div class="reveal">
-            <h3 class="text-2xl font-medium md:text-3xl">{t("pavis-title")}</h3>
+            <h3 class:list={["subtitular", claseTitular(t("pavis-title"))]}>{t("pavis-title")}</h3>
             <p class="mt-4 leading-relaxed text-ink-soft">{t("pavis-lead")}</p>
          </div>
          <div class="reveal card p-7 md:p-9" style="--d:1">
-            <p class="text-sm font-semibold tracking-[0.2em] text-hpe-dark">{t("pavis-h")}</p>
+            <p class="text-sm font-medium tracking-[0.2em] text-hpe-dark">{t("pavis-h")}</p>
             <p class="mt-3 leading-relaxed text-ink">{t("pavis-p")}</p>
-            <div class="mt-6 rounded-2xl bg-hpe-light p-5">
+            <div class="mt-6 bg-hpe-light p-5">
                <p class="text-xs font-medium tracking-wide text-hpe-deep uppercase">{t("pavis-app-h")}</p>
                <p class="mt-1 text-ink">{t("pavis-app-p")}</p>
             </div>

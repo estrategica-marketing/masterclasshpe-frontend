@@ -11,7 +11,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 // Diap. 17: retícula 3×2 (una columna en móvil), mismo orden del programa. Cada tarjeta abre un modal con el perfil.
-// Foto, cargo y bio son genéricos hasta que HPE los apruebe (ver src/data/speakers.ts).
+// Cargo, organización, bio, destacados y LinkedIn vienen de src/data/speakers.ts; si falta alguno se usa el texto genérico.
 const iniciales = (nombre: string) => {
    const partes = nombre.split(" ");
    return partes[0][0] + partes[partes.length - 1][0];
@@ -23,7 +23,10 @@ const speakers = SESIONES.map(({ n, speaker }) => {
       nombre: speaker,
       foto: perfil?.foto,
       ini: perfil?.iniciales ?? iniciales(speaker),
+      org: perfil?.organizacion,
       cargo: perfil?.cargo?.[lang] ?? t("spk-cargo-gen"),
+      destacados: perfil?.destacados?.[lang] ?? [],
+      linkedin: perfil?.linkedin,
       bio: perfil?.bio?.[lang] ?? t("spk-bio-gen").replace("{titulo}", t(`s${n}-title`)),
    };
 });
@@ -34,7 +37,7 @@ const speakers = SESIONES.map(({ n, speaker }) => {
       <SectionHeader tag={t("spk-tag")} title={t("spk-title")} lead={t("spk-lead")} />
       <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
          {
-            speakers.map(({ n, nombre, foto, ini }) => (
+            speakers.map(({ n, nombre, foto, ini, org }) => (
                <li class="reveal" style={`--d:${(n - 1) % 3}`}>
                   <button type="button" class="spk-card fx-card" data-abre-speaker={`spk-modal-${n}`} aria-haspopup="dialog">
                      <span class="spk-avatar" aria-hidden="true">
@@ -42,6 +45,7 @@ const speakers = SESIONES.map(({ n, speaker }) => {
                      </span>
                      <span class="min-w-0 flex-1 text-left">
                         <span class="block text-lg font-medium">{nombre}</span>
+                        {org && <span class="spk-org">{org}</span>}
                         <span class="mt-1 block text-sm text-ink-soft">
                            M0{n} · {t(`s${n}-short`)}
                         </span>
@@ -60,7 +64,7 @@ const speakers = SESIONES.map(({ n, speaker }) => {
    </div>
 
    {
-      speakers.map(({ n, nombre, foto, ini, cargo, bio }) => (
+      speakers.map(({ n, nombre, foto, ini, org, cargo, bio, destacados, linkedin }) => (
          <dialog id={`spk-modal-${n}`} class="spk-modal" aria-labelledby={`spk-modal-${n}-h`}>
             <div class="spk-modal-cabecera">
                <span class="spk-avatar spk-avatar-lg" aria-hidden={foto ? undefined : "true"}>
@@ -72,6 +76,7 @@ const speakers = SESIONES.map(({ n, speaker }) => {
                      {nombre}
                   </h3>
                   <p class="mt-0.5 text-sm text-ink-soft">{cargo}</p>
+                  {org && <p class="spk-org">{org}</p>}
                </div>
                <button type="button" class="spk-cerrar" data-cierra-speaker aria-label={t("spk-cerrar")}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -90,9 +95,25 @@ const speakers = SESIONES.map(({ n, speaker }) => {
                   </div>
                   <h4 class="spk-h">{t("spk-bio-h")}</h4>
                   <p class="mt-1.5 text-sm leading-relaxed text-ink">{bio}</p>
+                  {linkedin && (
+                     <a href={linkedin} target="_blank" rel="noopener noreferrer" class="spk-linkedin">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                           <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.88 2.5 4.88 5.9v5.45h-4v-4.8c0-1.3-.03-2.95-1.85-2.95-1.85 0-2.15 1.4-2.15 2.85v4.9h-4v-11Z" />
+                        </svg>
+                        {t("spk-linkedin")}
+                     </a>
+                  )}
                </div>
                <div class="spk-col">
-                  <h4 class="spk-h spk-h-temas">{t("spk-temas")}</h4>
+                  {destacados.length > 0 && (
+                     <>
+                        <h4 class="spk-h spk-h-temas">{t("spk-destacados")}</h4>
+                        <ul class="spk-destacados">
+                           {destacados.map((d) => <li>{d}</li>)}
+                        </ul>
+                     </>
+                  )}
+                  <h4 class:list={["spk-h", destacados.length === 0 && "spk-h-temas"]}>{t("spk-temas")}</h4>
                   <ol class="mt-2.5 space-y-2">
                      {([1, 2, 3] as const).map((p) => (
                         <li class="flex gap-2.5 text-sm leading-relaxed text-ink-soft">

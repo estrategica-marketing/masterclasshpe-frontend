@@ -68,7 +68,7 @@ export default function Simulador({ lang }: { lang: Lang }) {
          </div>
          <div className="p-6 md:p-10">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-               <span className="font-semibold text-hpe-dark tabular-nums">
+               <span className="font-medium text-hpe-dark tabular-nums">
                   <span aria-hidden="true">
                      {idx + 1}/{total}
                   </span>
@@ -97,7 +97,7 @@ export default function Simulador({ lang }: { lang: Lang }) {
                         onClick={() => elegir(i)}
                         disabled={respondida}
                         aria-pressed={i === elegida}
-                        className={`min-h-11 w-full rounded-2xl border px-5 py-4 text-left text-sm leading-relaxed transition-colors duration-300 ${estado}`}
+                        className={`min-h-11 w-full border px-5 py-4 text-left text-sm leading-relaxed transition-colors duration-300 ${estado}`}
                      >
                         {o.text}
                      </button>
@@ -106,7 +106,7 @@ export default function Simulador({ lang }: { lang: Lang }) {
             </div>
             <div aria-live="polite">
                {respondida && (
-                  <p className={`mt-5 rounded-xl p-4 text-sm ${q.options[elegida].correct ? "bg-hpe-light text-hpe-deep" : "bg-danger-tint text-danger"}`}>
+                  <p className={`mt-5 p-4 text-sm ${q.options[elegida].correct ? "bg-hpe-light text-hpe-deep" : "bg-danger-tint text-danger"}`}>
                      <strong>{q.options[elegida].correct ? t("sim-correct") : t("sim-incorrect")}</strong> {q.explanation}
                   </p>
                )}

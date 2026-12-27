@@ -1,5 +1,6 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
+import Icono from "../ui/Icono.astro";
 import { useT, type Lang } from "../../i18n/ui";
 
 interface Props {
@@ -7,25 +8,45 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useT(lang);
-// Tres fuerzas del mercado (diap. 6). Sin cifras: las estadísticas de terceros están en Docs/apendice-cifras-pendientes.md.
-const fuerzas = [
-   { n: 1, icono: "M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01" },
-   { n: 2, icono: "M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z" },
-   { n: 3, icono: "M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3zM9 12l2 2 4-4" },
+// Diap. 7–8: contexto con dos cifras citadas y, después, las tres fuerzas del mercado (diap. 6, íconos 5–7).
+// Sólo estas dos cifras están autorizadas; el resto sigue en Docs/apendice-cifras-pendientes.md.
+const datos = [
+   { n: 1, url: "https://info.flexera.com/CM-REPORT-State-of-the-Cloud" },
+   { n: 2, url: "https://intelligence.uptimeinstitute.com/resource/annual-outage-analysis-2026" },
 ] as const;
+const fuerzas = [1, 2, 3] as const;
 ---
 
 <section id="proposito" class="section">
    <div class="container-x">
-      <SectionHeader tag={t("mkt-tag")} title={t("mkt-title")} lead={t("mkt-lead")} />
-      <div class="mt-14 grid gap-4 md:grid-cols-3">
+      <SectionHeader tag={t("mkt-tag")} title={t("mkt-title")} lead={t("mkt-intro")} />
+      <div class="mt-14 grid gap-4 md:grid-cols-2">
          {
-            fuerzas.map(({ n, icono }) => (
+            datos.map(({ n, url }) => (
+               <article class="reveal cifra-card fx-card" style={`--d:${n - 1}`}>
+                  <p class="cifra-valor">{t(`mktd${n}-v`)}</p>
+                  <div class="min-w-0">
+                     <h3 class="text-xl font-medium">{t(`mktd${n}-h`)}</h3>
+                     <p class="mt-2 leading-relaxed text-ink-soft">{t(`mktd${n}-p`)}</p>
+                     <p class="mt-4 text-xs text-muted">
+                        {t("mktd-fuente")}:{" "}
+                        <a href={url} target="_blank" rel="noopener noreferrer" class="underline transition-colors hover:text-hpe-dark">
+                           {t(`mktd${n}-f`)}
+                        </a>
+                     </p>
+                  </div>
+               </article>
+            ))
+         }
+      </div>
+      <p class="reveal mx-auto mt-12 max-w-3xl text-center text-xl leading-snug font-medium text-balance md:text-2xl">{t("mkt-cierre")}</p>
+      <p class="section-lead mt-16 text-center md:mt-20">{t("mkt-lead")}</p>
+      <div class="mt-10 grid gap-4 md:grid-cols-3">
+         {
+            fuerzas.map((n) => (
                <article class="reveal card card-hover spot flex flex-col p-7 md:p-8" style={`--d:${n - 1}`}>
-                  <span class="grid size-12 place-items-center rounded-2xl bg-hpe-light text-hpe-dark">
-                     <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d={icono} />
-                     </svg>
+                  <span class="icono-marco">
+                     <Icono n={n + 4} />
                   </span>
                   <h3 class="mt-6 text-xl font-medium">{t(`mkt${n}-h`)}</h3>
                   <p class="mt-2 leading-relaxed text-ink-soft">{t(`mkt${n}-p`)}</p>

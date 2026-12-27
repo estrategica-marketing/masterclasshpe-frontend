@@ -20,6 +20,23 @@ const PROHIBIDOS = [
 ];
 // Porcentajes permitidos: criterios de acreditación (80% y 100%). Cualquier otra cifra requiere fuente validada.
 const PERMITIDOS_PCT = new Set(["80%", "100%"]);
+// Excepciones autorizadas por el cliente (2026-12-11, diap. 8): dos cifras de Mercado y sus fuentes. Se ignoran sólo
+// cuando aparecen exactamente así; cualquier otro "2026" o porcentaje sigue bloqueando la publicación.
+const AUTORIZADOS = [
+   /Flexera, State of the Cloud 2026/g,
+   /Uptime Institute, Annual Outage Analysis 2026/g,
+   /annual-outage-analysis-2026/g,
+   /(?<=["'`>])(?:68|57)%(?=["'`<])/g,
+   // Biografías de speakers entregadas por el cliente (versión para sitio web): organización de Alejandro Floreán
+   // y menciones literales de sus biografías. Sólo estas frases exactas.
+   /(?<=["'`>]|· )IDC(?=["'`<])/g,
+   /HPE y de IDC|HPE and IDC/g,
+   /América Latina en IDC|Latin America at IDC/g,
+   /IDC CIO Summit M[eé]xico 2026/g,
+   /\(IDC, CQ4 FY25\)/g,
+   /Channel Awards España 2026|2026 Channel Awards in Spain/g,
+];
+const sinAutorizados = (texto) => AUTORIZADOS.reduce((s, re) => s.replace(re, ""), texto);
 const RE_PCT = /\d+(?:[.,]\d+)?\s?%/g;
 const RE_MULT = /\b\d+(?:\.\d+)?\s?[x×]\b(?!\w)/g;
 
@@ -36,7 +53,7 @@ const revisar = (archivo) => {
    const rel = relative(raiz, archivo);
    for (const [re, nombre] of PROHIBIDOS) if (re.test(rel)) hallazgos.push(`${rel}: nombre de archivo con ${nombre}`);
    if (!EXT_TEXTO.has(extname(archivo))) return;
-   const lineas = readFileSync(archivo, "utf8").split("\n");
+   const lineas = sinAutorizados(readFileSync(archivo, "utf8")).split("\n");
    lineas.forEach((linea, i) => {
       const donde = `${rel}:${i + 1}`;
       for (const [re, nombre] of PROHIBIDOS) if (re.test(linea)) hallazgos.push(`${donde}: ${nombre} → ${linea.trim().slice(0, 120)}`);
@@ -64,7 +81,7 @@ const env = existsSync(join(raiz, ".env")) ? readFileSync(join(raiz, ".env"), "u
 const privacidad = process.env.PUBLIC_PRIVACY_URL || /^PUBLIC_PRIVACY_URL=(.+)$/m.exec(env)?.[1]?.trim();
 if (!privacidad) hallazgos.push("PUBLIC_PRIVACY_URL vacío: falta el enlace al Aviso de privacidad aprobado por HPE.");
 
-// Perfiles de speakers con valores genéricos (cargo, bio y foto pendientes de HPE, diap. 17).
+// Perfiles de speakers con valores genéricos (si algún cargo o bio vuelve a quedar pendiente de HPE, diap. 17).
 const speakers = join(raiz, "src/data/speakers.ts");
 if (existsSync(speakers) && /PERFILES_PRELIMINARES\s*=\s*true/.test(readFileSync(speakers, "utf8")))
    hallazgos.push("src/data/speakers.ts: perfiles de speakers con valores genéricos (PERFILES_PRELIMINARES = true); faltan cargo, bio y foto aprobados por HPE.");
